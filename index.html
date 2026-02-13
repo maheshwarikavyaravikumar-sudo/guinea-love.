@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Guinea ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 40px 15px;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0e9, #fceefc);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    animation: fadeIn 1.2s ease;
+}
+
+h1 {
+    color: #ff4e7a;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 14px;
+    width: 85%;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4e7a;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #ff2e63;
+    transform: scale(1.05);
+}
+
+#letter {
+    display: none;
+    text-align: left;
+    margin-top: 30px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #444;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+#letter h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.signature {
+    margin-top: 25px;
+    font-weight: 600;
+    text-align: right;
+    color: #ff4e7a;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);} 
+    to {opacity: 1; transform: translateY(0);} 
+}
+
+.heart {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ff4e7a;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    animation: floatHeart 2s ease-out forwards;
+}
+
+@keyframes floatHeart {
+    0% {opacity: 1; transform: translateY(0) rotate(45deg);} 
+    100% {opacity: 0; transform: translateY(-150px) rotate(45deg) scale(1.5);} 
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="passwordScreen">
+    <h1>🔐 Enter Our Special Date</h1>
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button onclick="unlock()">Open ❤️</button>
+</div>
+
+<div class="container" id="letter">
+    <h1>Happy Valentine's Day, Guinea ❤️</h1>
+    <p>
+        From the moment you came into my life, everything started feeling more beautiful.
+        You are not just someone I love, you are someone I feel lucky to have every single day.
+    </p>
+    <p>
+        You are my favorite notification, the one I secretly wait for every day even when I pretend I’m not checking my phone.
+    </p>
+    <p>
+        If loving you was a subject, I would proudly top every single exam.
+    </p>
+    <p>
+        Being with you doesn’t just make me happy… it makes me feel complete.
+        No matter what happens, you will always be my safest place and my biggest blessing.
+    </p>
+    <div class="signature">
+        Forever Yours,<br>
+        Kavya 💖
+    </div>
+</div>
+
+<script>
+function unlock() {
+    const correctPassword = "05112025";
+    const entered = document.getElementById("password").value;
+
+    if (entered === correctPassword) {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+        launchHearts();
+    } else {
+        alert("Wrong password ❤️");
+    }
+}
+
+function launchHearts() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.width = 8 + Math.random() * 12 + "px";
+        heart.style.height = heart.style.width;
+        heart.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2000);
+    }
+}
+</script>
+
+</body>
+</html>
